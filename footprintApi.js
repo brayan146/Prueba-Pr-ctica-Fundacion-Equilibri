@@ -2,6 +2,10 @@ import axios from 'axios'
 
 export default {
   get(apiUrl) {
+    if (!process.env.API_KEY) {
+      throw new Error('API_KEY is missing. Please add it to .env')
+    }
+
     return axios.get(apiUrl, {
       auth: {
         username: 'any-user-name',
